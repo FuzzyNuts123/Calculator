@@ -1,0 +1,369 @@
+int difficulty = 0;
+
+int min = 0;
+
+int max = 0;
+
+int AnswerMax;
+
+int AnswerMin;
+
+int score = 0;
+
+int StudentAnswer = 0;
+
+int Answer = 0;
+
+int streak = 0;
+
+bool loop = true;
+
+string repeat = "yes";
+
+string StudentName = "temp";
+
+Random rand1 = new Random();
+
+Random rand2 = new Random();
+ 
+Console.WriteLine("What is your name?");
+
+StudentName = Console.ReadLine();
+ 
+while (loop == true)
+
+{
+
+    difficulty = 0;
+
+    score = 0;
+
+    streak = 0;
+ 
+    Console.ForegroundColor = ConsoleColor.Cyan;
+
+    Console.WriteLine("Please select 1, 2 or 3");
+ 
+    try
+
+    {
+
+        while (difficulty != 1 && difficulty != 2 && difficulty != 3)
+
+        {
+
+            try
+
+            {
+
+                Console.WriteLine("Please select a difficulty:");
+
+                Console.ForegroundColor = ConsoleColor.Green;
+
+                Console.WriteLine("1 - Easy (1-5)");
+
+                Console.ForegroundColor = ConsoleColor.Yellow;
+
+                Console.WriteLine("2 - Medium (1-12)");
+
+                Console.ForegroundColor = ConsoleColor.Red;
+
+                Console.WriteLine("3 - Hard (5-12)");
+
+                Console.ForegroundColor = ConsoleColor.White;
+
+                difficulty = int.Parse(Console.ReadLine());
+
+            }
+
+            catch
+
+            {
+
+                Console.ForegroundColor = ConsoleColor.Red;
+
+                Console.WriteLine("Please input a valid integer: ");
+
+            }
+
+        }
+ 
+        if (difficulty == 1)
+
+        {
+
+            Console.ForegroundColor = ConsoleColor.White;
+
+            Console.WriteLine("You have picked Easy mode.\n You will be asked 10 questions.\nThese questions will involve any 2 numbers from the 1 to 5 times tables.\nLets begin");
+
+            AnswerMin = 1;
+
+            AnswerMax = 25;
+
+            min = 1;
+
+            max = 5;
+
+        }
+
+        else if (difficulty == 2)
+
+        {
+
+            Console.WriteLine("You have picked Medium mode.\n You will be asked 10 questions.\nThese questions will involve any 2 numbers from the 1 to 12 times tables.\nLets begin");
+
+            AnswerMin = 1;
+
+            AnswerMax = 144;
+
+            min = 1;
+
+            max = 12;
+
+        }
+
+        else
+
+        {
+
+            Console.WriteLine("You have picked Hard mode.\n You will be asked 10 questions.\nThese questions will involve any 2 numbers from the 5 to 12 times tables.\nLets begin\n");
+
+            AnswerMin = 25;
+
+            AnswerMax = 144;
+
+            min = 5;
+
+            max = 12;
+
+        }
+ 
+        for (int i = 0; i < 10; i++)
+
+        {
+
+            int Randnum1 = rand1.Next(min, max);
+
+            int Randnum2 = rand2.Next(min, max);
+
+            Console.ForegroundColor = ConsoleColor.White;
+
+            Console.WriteLine("\nEquation " + (i + 1) + " is " + Randnum1 + " X " + Randnum2 + "\nPlease input your answer here");
+
+            Answer = Randnum1 * Randnum2;
+ 
+            bool valid = false;
+
+            while (!valid)
+
+            {
+
+                try
+
+                {
+
+                    StudentAnswer = int.Parse(Console.ReadLine());
+ 
+                    if (StudentAnswer < AnswerMin || StudentAnswer > AnswerMax)
+
+                    {
+
+                        Console.ForegroundColor = ConsoleColor.Red;
+
+                        Console.WriteLine("Please input a number between " + AnswerMin + " and " + AnswerMax);
+
+                    }
+
+                    else
+
+                    {
+
+                        valid = true;
+
+                    }
+
+                }
+
+                catch
+
+                {
+
+                    Console.ForegroundColor = ConsoleColor.Red;
+
+                    Console.WriteLine("Please input a valid integer:");
+
+                }
+
+            }
+ 
+            if (StudentAnswer == Answer)
+
+            {
+
+                Console.ForegroundColor = ConsoleColor.Green;
+
+                score++;
+
+                Console.WriteLine("\nWell done!!!!\nYou were correct.\nOn to the next question\n");
+
+                streak++;
+
+            }
+
+            else
+
+            {
+
+                Console.ForegroundColor = ConsoleColor.Red;
+
+                Console.WriteLine("Unlucky that one was wrong");
+
+                streak = 0;
+
+            }
+ 
+            if (streak == 3)
+
+            {
+
+                Console.ForegroundColor = ConsoleColor.Magenta;
+
+                Console.WriteLine("Well done that is 3 in a row you are doing amazing");
+
+            }
+
+            else if (streak == 7)
+
+            {
+
+                Console.ForegroundColor = ConsoleColor.Magenta;
+
+                Console.WriteLine("7 in a row is fantastic. \nKeep that up");
+
+            }
+
+            else if (streak == 10)
+
+            {
+
+                Console.ForegroundColor = ConsoleColor.Magenta;
+
+                Console.WriteLine("10 out of 10 is awesome. You are amazing");
+
+            }
+
+        }
+ 
+        Console.WriteLine("You got " + score + " out of 10.\n");
+
+        Console.ForegroundColor = ConsoleColor.Cyan;
+ 
+        string filePath = "leaderboard.txt";
+
+        string[] names = new string[10];
+
+        int[] scoresBoard = new int[10];
+ 
+        if (File.Exists(filePath))
+
+        {
+
+            string[] lines = File.ReadAllLines(filePath);
+
+            for (int i = 0; i < lines.Length && i < 10; i++)
+
+            {
+
+                var parts = lines[i].Split(',');
+
+                names[i] = parts[0];
+
+                scoresBoard[i] = int.Parse(parts[1]);
+
+            }
+
+        }
+ 
+        for (int i = 0; i < 10; i++)
+
+        {
+
+            if (score > scoresBoard[i])
+
+            {
+
+                for (int j = 9; j > i; j--)
+
+                {
+
+                    names[j] = names[j - 1];
+
+                    scoresBoard[j] = scoresBoard[j - 1];
+
+                }
+ 
+                names[i] = StudentName;
+
+                scoresBoard[i] = score;
+
+                break;
+
+            }
+
+        }
+ 
+        using (StreamWriter sw = new StreamWriter(filePath))
+
+        {
+
+            for (int i = 0; i < 10; i++)
+
+                if (!string.IsNullOrEmpty(names[i]))
+
+                    sw.WriteLine(names[i] + "," + scoresBoard[i]);
+
+        }
+ 
+        Console.WriteLine("\nLeaderboard:");
+
+        for (int i = 0; i < 10; i++)
+
+            if (!string.IsNullOrEmpty(names[i]))
+
+                Console.WriteLine($"{i + 1}. {names[i]} - {scoresBoard[i]}");
+ 
+        Console.WriteLine("Would you like to play again?\nType yes or no");
+
+        repeat = Console.ReadLine();
+ 
+        while (repeat != "yes" && repeat != "no")
+
+        {
+
+            Console.ForegroundColor = ConsoleColor.Red;
+
+            Console.WriteLine("There was an error\nPlease type yes or no");
+
+            Console.ResetColor();
+
+            repeat = Console.ReadLine();
+
+        }
+ 
+        if (repeat == "no")
+
+        {
+
+            loop = false;
+
+        }
+
+    }
+
+    catch
+
+    {
+
+    }
+
+}
